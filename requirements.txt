@@ -1,0 +1,4 @@
+psycopg[binary]>=3.0
+bcrypt>=3.2
+Flask>=2.0
+python-dotenv>=0.21

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+  {% if user %}
+    <p>Bienvenido, <strong>{{ user.username }}</strong></p>
+    <p><a href="/profile">Ver perfil</a></p>
+  {% else %}
+    <p>No has iniciado sesión.</p>
+    <p><a href="/login">Iniciar sesión</a> o <a href="/register">Registrarse</a></p>
+  {% endif %}
+{% endblock %}

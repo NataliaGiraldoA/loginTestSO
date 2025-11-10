@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Mi App{% endblock %}</title>
+    <style>
+      body { font-family: Arial, Helvetica, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+      header { margin-bottom: 1rem; }
+      .flash { padding: .5rem; border-radius: 4px; margin-bottom: .5rem }
+      .flash.success { background:#d4edda; color:#155724 }
+      .flash.warning { background:#fff3cd; color:#856404 }
+      .flash.danger { background:#f8d7da; color:#721c24 }
+      nav a { margin-right: 1rem }
+      form input { display:block; margin-bottom:.5rem; padding:.4rem; width:100% }
+      button { padding:.5rem 1rem }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>{% block header %}Mi App{% endblock %}</h1>
+      <nav>
+        <a href="/{{''}}">Inicio</a>
+        {% if session.user_id %}
+          <a href="/profile">Perfil</a>
+          <a href="/logout">Salir</a>
+        {% else %}
+          <a href="/login">Entrar</a>
+          <a href="/register">Registrarse</a>
+        {% endif %}
+      </nav>
+    </header>
+
+    {% for category, msg in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ category }}">{{ msg }}</div>
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+  </body>
+</html>
